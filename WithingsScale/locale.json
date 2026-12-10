@@ -2,6 +2,15 @@
     "translations": {
         "de": {
             "Withings developer app": "Withings-Entwickler-App",
+            "weight %s kilograms": "Gewicht %s Kilogramm",
+            "%s more than before": "%s mehr als zuvor",
+            "%s less than before": "%s weniger als zuvor",
+            "body fat %s percent": "Körperfett %s Prozent",
+            "muscle mass %s kilograms": "Muskelmasse %s Kilogramm",
+            "body water %s kilograms": "Körperwasser %s Kilogramm",
+            "today": "heute",
+            "yesterday": "gestern",
+            "%s, measurement %s at %s: %s.": "%s, Messung %s um %s: %s.",
             "Create an app at developer.withings.com (Public API integration) and enter the callback URL shown below the settings.": "Lege unter developer.withings.com eine App an (Public API integration) und trage dort die unter den Einstellungen angezeigte Callback-URL ein.",
             "Client ID": "Client-ID",
             "Client secret": "Client-Secret",

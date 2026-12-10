@@ -270,6 +270,47 @@ class WithingsScale extends IPSModule
         return true;
     }
 
+    /**
+     * Announcement interface v1 (for announcement modules such as "Info Announcements"): last measurement of the person
+     * (weight with change to the previous measurement, body fat, muscle mass, body water) if it is at most 48 hours old,
+     * otherwise empty. Always info (severity 0). $Context (morning, noon, evening, now) is not used.
+     * Returns JSON {"version":1,"source","items":[{"topic","text","severity","reason"}]}.
+     */
+    public function GetAnnouncement(string $Context): string
+    {
+        $person = $this->GetPersonName();
+        $latest = json_decode($this->ReadAttributeString('Latest'), true) ?: [];
+        $items = [];
+        if (isset($latest['Weight']) && time() - (int) $latest['Weight'][0] <= 48 * 3600) {
+            $date = (int) $latest['Weight'][0];
+            $num = fn (float $value): string => number_format($value, 1, $this->Translate('.'), '');
+            $weight = (float) $latest['Weight'][1];
+            $parts = [sprintf($this->Translate('weight %s kilograms'), $num($weight))];
+            $history = json_decode($this->ReadAttributeString('History'), true) ?: [];
+            $previous = null;
+            foreach ($history as $entry) {
+                if ((int) $entry[0] < $date) {
+                    $previous = (float) $entry[1];
+                }
+            }
+            if ($previous !== null && abs($weight - $previous) >= 0.05) {
+                $parts[0] .= ' (' . sprintf($this->Translate($weight > $previous ? '%s more than before' : '%s less than before'), $num(abs($weight - $previous))) . ')';
+            }
+            foreach (['FatRatio' => 'body fat %s percent', 'MuscleMass' => 'muscle mass %s kilograms', 'Hydration' => 'body water %s kilograms'] as $ident => $format) {
+                if (isset($latest[$ident]) && abs((int) $latest[$ident][0] - $date) <= 300) {
+                    $parts[] = sprintf($this->Translate($format), $num((float) $latest[$ident][1]));
+                }
+            }
+            $when = date('Y-m-d', $date) === date('Y-m-d') ? $this->Translate('today') : $this->Translate('yesterday');
+            if (time() - $date > 86400 + (time() - strtotime('today'))) {
+                $when = date('j.n.', $date);
+            }
+            $items[] = ['topic' => 'body', 'severity' => 0, 'reason' => '',
+                'text'          => sprintf($this->Translate('%s, measurement %s at %s: %s.'), $person, $when, date('H:i', $date), implode(', ', $parts))];
+        }
+        return (string) json_encode(['version' => 1, 'source' => $person, 'items' => $items], JSON_UNESCAPED_UNICODE);
+    }
+
     /** Forgets the stored measurements and reads the last days again on the next update. */
     public function Reload(): bool
     {

@@ -45,7 +45,13 @@ WTH_Update(int $InstanceID): bool                       // read new measurements
 WTH_Reload(int $InstanceID): bool                       // forget stored values and read the last days again
 WTH_GetAuthorizationURL(int $InstanceID): string        // URL of the Withings authorization page
 WTH_CompleteAuthorization(int $InstanceID, string $Code): bool
+WTH_GetAnnouncement(int $InstanceID, string $Context): string  // announcement interface v1 (from 1.3)
 ```
+
+`WTH_GetAnnouncement` is meant for announcement modules (e.g. "Info Announcements"). It returns JSON
+`{"version":1,"source":"Christian","items":[{"topic":"body","text":"Christian, measurement today at 06:45: weight 82.4 kilograms (0.3 less than before), body fat 18.2 percent, …","severity":0,"reason":""}]}`
+for the last measurement if it is at most 48 hours old, otherwise `items` is empty. `Context` (morning, noon, evening, now) is not evaluated.
+Whether body values are announced aloud is decided in the announcement module.
 
 ## Notes
 

@@ -161,6 +161,12 @@ Liefert die Adresse der Withings-Anmeldeseite.
 `bool WTH_CompleteAuthorization(int $InstanzID, string $Code);`
 Schließt die Autorisierung mit dem Code bzw. der weitergeleiteten Adresse ab (innerhalb von 30 Sekunden).
 
+`string WTH_GetAnnouncement(int $InstanzID, string $Context);` (ab 1.3)
+Durchsage-Schnittstelle v1 für Durchsage-Module (z. B. „Infodurchsagen“). Liefert JSON
+`{"version":1,"source":"Christian","items":[{"topic":"body","text":"Christian, Messung heute um 06:45: Gewicht 82,4 Kilogramm (0,3 weniger als zuvor), Körperfett 18,2 Prozent, …","severity":0,"reason":""}]}`
+für die letzte Messung, wenn sie höchstens 48 Stunden alt ist, sonst ist `items` leer. `$Context` (morning, noon, evening, now)
+wird nicht ausgewertet. Ob Körperwerte laut angesagt werden, entscheidet das Durchsage-Modul.
+
 Beispiel: Morgendurchsage erst nach frischem Abruf
 
 ```php
