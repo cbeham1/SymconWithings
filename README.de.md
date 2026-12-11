@@ -34,6 +34,12 @@ IP-Symcon-Modul für Withings-Waagen (Body, Body+, Body Smart, Body Comp, Body S
 Alternativ zur Installation über den Store: Kern Instanzen → Modules (Module Control) → **+** →
 `https://github.com/cbeham1/SymconWithings` (nicht beides gleichzeitig – der Store meldet sonst einen Konflikt).
 
+## Spenden
+
+Falls dir das Modul gefällt und du dich bedanken möchtest, freue ich mich über eine kleine Spende – völlig freiwillig, ohne Anspruch auf Gegenleistung oder Support.
+
+[☕ Spenden via PayPal](https://www.paypal.com/donate/?business=cbeham%40engineeringplatform.at&currency_code=EUR)
+
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE).
+Kostenlos für die private, nicht kommerzielle Nutzung: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Namensnennung, nicht kommerziell, Weitergabe unter gleichen Bedingungen). Gewerbliche Nutzung nur nach Absprache. Bereits veröffentlichte ältere Versionen bleiben unter der MIT-Lizenz.
